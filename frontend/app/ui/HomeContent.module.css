@@ -1,0 +1,77 @@
+.content {
+  border-top: 1px solid #f0e5db;
+}
+.courses, .internships, .about {
+  width: min(89.5%, 1550px);
+  margin-inline: auto;
+}
+.courses {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.sectionHead, .cards, .internships, .about {
+  display: grid;
+  gap: clamp(18px, 2vw, 32px);
+}
+.sectionHead {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 28px;
+}
+.content p, .application dd {
+  color: var(--slate);
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.6;
+}
+.sectionHead p { margin-top: 8px; }
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5deda;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px #27211b08;
+}
+.thumb { width: 100%; height: auto; aspect-ratio: 1.85; object-fit: cover; display: block; }
+.cardCopy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(18px, 1.7vw, 30px);
+}
+.content h3 { font: bold clamp(1.4rem, 2vw, 2rem)/1.2 var(--serif); letter-spacing: -.025em; }
+.cardCopy p { flex: 1; margin: 12px 0 20px; }
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: var(--navy);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: #f6ae81;
+}
+.textLink:hover { text-decoration-color: var(--orange); color: #a63b05; }
+.textLink span { color: #b84607; }
+.internships {
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(28px, 6vw, 96px);
+  align-items: center;
+  border-radius: 24px;
+  padding: clamp(26px, 4vw, 72px);
+  background: linear-gradient(110deg,#fff5eb,#ffead9);
+}
+.internships p { margin: 16px 0 24px; max-width: 53ch; }
+.application { border-left: 1px solid #e6c6ac; padding-left: clamp(22px, 4vw, 60px); }
+.application dl { margin: 16px 0 0; }
+.application dt { margin-top: 12px; font-weight: 700; }
+.application dd { margin: 3px 0 0; font-size: 1rem; }
+.about { grid-template-columns: 1fr 1.5fr; align-items: start; padding-block: clamp(48px, 7vw, 100px); }
+.about p { margin-bottom: 18px; max-width: 65ch; }
+@media (max-width: 800px) {
+  .cards, .internships, .about { grid-template-columns: 1fr; }
+  .sectionHead { grid-template-columns: 1fr; gap: 12px; }
+  .application { border-left: 0; border-top: 1px solid #e6c6ac; padding: 22px 0 0; }
+  .cardCopy p { margin-bottom: 16px; }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "python-programming",
+    "title": "Python Programming",
+    "topic": "Programming",
+    "level": "Beginner",
+    "summary": "Write a script to automate a daily task.",
+    "project": "Create a file organizer that sorts a folder by file type.",
+    "image": "python",
+    "outcomes": [
+      "Work with variables, lists and dictionaries",
+      "Use loops and functions to solve problems",
+      "Read files and automate repetitive tasks"
+    ],
+    "modules": [
+      [
+        "Getting started with Python",
+        "Set up your editor and use strings, numbers, lists and dictionaries to represent everyday data."
+      ],
+      [
+        "Control flow and functions",
+        "Write loops, use conditions and break a repetitive task into reusable functions."
+      ],
+      [
+        "Working with files",
+        "Read directory contents, inspect file extensions and handle common errors."
+      ],
+      [
+        "Project: Build a file organizer",
+        "Plan, preview and test a script that groups sample files by type."
+      ]
+    ]
+  },
+  {
+    "slug": "generative-ai",
+    "title": "Generative AI",
+    "topic": "Artificial intelligence",
+    "level": "Intermediate",
+    "summary": "Build and evaluate an AI assistant.",
+    "project": "Create a study assistant and evaluate its answers against a small set of course notes.",
+    "image": "genai",
+    "outcomes": [
+      "Write and refine prompts",
+      "Ground responses in source material",
+      "Evaluate accuracy with test questions"
+    ],
+    "modules": [
+      [
+        "How language models work",
+        "Explore model capabilities and common limitations."
+      ],
+      [
+        "Designing prompts",
+        "Structure prompts and compare answers across test cases."
+      ],
+      [
+        "Grounding responses",
+        "Supply reference material and evaluate the relevance of generated answers."
+      ],
+      [
+        "Project: Build a study assistant",
+        "Build a prototype and document its performance on a set of questions."
+      ]
+    ]
+  },
+  {
+    "slug": "cloud-computing",
+    "title": "Cloud Computing",
+    "topic": "Cloud",
+    "level": "Beginner",
+    "summary": "Deploy a web app to the cloud.",
+    "project": "Deploy a small web application and monitor its availability.",
+    "image": "cloud",
+    "outcomes": [
+      "Understand compute, storage and networking",
+      "Configure an application environment",
+      "Deploy and monitor a web service"
+    ],
+    "modules": [
+      [
+        "Cloud foundations",
+        "Learn how compute, storage and networking fit together."
+      ],
+      [
+        "Application environments",
+        "Configure runtime settings and safely manage application configuration."
+      ],
+      [
+        "Deploying a web app",
+        "Package a small application and publish a working deployment."
+      ],
+      [
+        "Project: Monitor your deployment",
+        "Observe logs, review availability and document how to restore service."
+      ]
+    ]
+  }
+]
