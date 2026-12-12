@@ -11,8 +11,7 @@ export default function Footer() {
               Furosity Edutech<span>.</span>
             </Link>
             <p className={styles.description}>
-              Project-based IT courses and mentored internships for college students.
-            </p>
+              "Shaping Minds. Creating Futures."            </p>
           </div>
           <nav aria-label="Explore Furosity">
             <h2>Explore</h2>
