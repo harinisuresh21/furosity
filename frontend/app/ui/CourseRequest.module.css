@@ -1,0 +1,12 @@
+.gate { position:relative; isolation:isolate; margin-block:12px 28px; overflow:hidden; border:1px solid #e7ddd4; border-radius:12px; background:#fffaf4; }
+.blur { position:absolute; inset:14px 7%; z-index:-1; display:grid; align-content:space-between; filter:blur(4px); opacity:.3; }
+.blur i { height:14px; width:82%; background:linear-gradient(90deg,#808da2 25%,transparent 25% 27%,#a8b1bf 27% 68%,transparent 68% 70%,#a8b1bf 70%); }
+.blur i:nth-child(2) { width:64%; }
+.prompt { text-align:center; padding:20px; background:#fffaf499; }
+.prompt p { margin:0 0 10px; color:#253650; }
+.dialog { position:fixed; inset:0; margin:auto; box-sizing:border-box; width:min(94vw,560px); max-height:90dvh; overflow:auto; padding:0; border:1px solid #d4bfa8; border-radius:16px; background:#fffef9; color:#203650; }
+.dialog::backdrop { background:#14243ab8; }
+.close { position:absolute; z-index:1; right:12px; top:12px; width:42px; height:42px; border:0; border-radius:50%; background:#fff0db; color:#24364c; font-size:24px; cursor:pointer; }
+
+@keyframes openForm { from { opacity:.45; translate:0 12px; } to { opacity:1; translate:0 0; } }
+@media(prefers-reduced-motion:no-preference) { .dialog[open] { animation:openForm .2s ease-out; } }

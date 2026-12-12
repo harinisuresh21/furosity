@@ -19,6 +19,7 @@ export default function Footer() {
             <Link href="/courses">Courses</Link>
             <Link href="/internships">Internships</Link>
             <Link href="/about">About Furosity</Link>
+            <Link href="/#enquiry">Make an enquiry</Link>
           </nav>
           <nav aria-label="Student resources">
             <h2>Student resources</h2>

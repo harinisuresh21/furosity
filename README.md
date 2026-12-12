@@ -14,7 +14,7 @@ Open [Furosity](http://localhost:3000). The script creates a local database pass
 
 ## Local development
 
-Use Node 22.13+ and Python 3.12. Set `DATABASE_URL` to a dedicated PostgreSQL database with permission to create tables. FastAPI creates its schema and seeds three proposed launch courses on startup. Seed data only inserts missing courses.
+Use Node 22.13+ and Python 3.12. Set `DATABASE_URL` to a dedicated PostgreSQL database with permission to create tables. FastAPI creates its schema and seeds the course catalog on startup. Seed data inserts missing courses and refreshes catalog ordering.
 
 From `backend`, create a virtual environment, install `requirements.txt`, and run `python -m uvicorn main:app --port 8014 --reload`. From `frontend`, run `npm ci` and `npm run dev`. Requests to `/api/*` go through Next.js to FastAPI. `API_INTERNAL_URL` defaults to `http://127.0.0.1:8014`. Set it at build and runtime if changing the API address.
 

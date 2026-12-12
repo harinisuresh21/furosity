@@ -1,0 +1,30 @@
+.spread {
+  width: min(89.5%, 1400px); margin: clamp(40px,6vw,90px) auto;
+  display: grid; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+  border: 1px solid #e8d6c3; border-radius: 22px; overflow: hidden; background: #fffaf2;
+}
+.cover { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(28px,4vw,64px); background: #14243b; min-height: 360px; }
+.cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.cover::before { content:""; position:absolute; inset:0; z-index:-1; background: linear-gradient(0deg,#10203afc 0%,#13233ee8 32%,#15233722 100%); }
+.cover .title { color:#fff7eb; font:600 clamp(2.4rem,4.3vw,4.8rem)/1.05 var(--serif); letter-spacing:-.045em; max-width:10ch; }
+.copy { align-self:center; padding:clamp(28px,4vw,64px); }
+.copy .motto { font:600 clamp(2rem,3.5vw,3.8rem)/1.1 var(--serif); color:#172b46; margin:0 0 26px; letter-spacing:-.045em; }
+.motto em { display:table; position:relative; color:#9a431d; }
+.motto em::after { content:""; position:absolute; inset:auto 0 -5px; height:5px; background:#eba668; border-radius:50%; transform:rotate(-2deg); transform-origin:left; }
+.copy p,.chapter p { color:#43526a; line-height:1.7; margin:0 0 1em; }
+.chapters { width:min(89.5%,1080px); margin:0 auto clamp(44px,6vw,92px); }
+.chapter { display:grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(20px,5vw,75px); padding:clamp(26px,4vw,48px) 0; border-top:1px solid #dfcbb5; }
+.chapter h2 { font:600 clamp(1.7rem,2.7vw,2.8rem)/1.12 var(--serif); color:#192f4a; }
+@keyframes ink { from { scale:0 1; } to { scale:1 1; } }
+@keyframes reveal { from { opacity:.55; translate:0 16px; } to { opacity:1; translate:0 0; } }
+@media(prefers-reduced-motion:no-preference) {
+  @supports(animation-timeline:view()) {
+    .motto em::after { animation:ink linear both; animation-timeline:view(); animation-range:entry 0% cover 45%; }
+    .chapter,.cover .title { animation:reveal linear both; animation-timeline:view(); animation-range:entry 0% entry 95%; }
+  }
+}
+@media(max-width:760px) {
+  .spread,.chapter { grid-template-columns:1fr; }
+  .cover { min-height:225px; }
+  .chapter { gap:14px; }
+}

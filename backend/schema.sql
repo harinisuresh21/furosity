@@ -22,3 +22,11 @@ CREATE TABLE IF NOT EXISTS mentor_courses (
   account_id bigint REFERENCES accounts ON DELETE CASCADE, course_slug text REFERENCES courses,
   PRIMARY KEY(account_id,course_slug)
 );
+CREATE TABLE IF NOT EXISTS enquiries (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name text NOT NULL, email text NOT NULL, topic text NOT NULL, message text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS phone text;
+ALTER TABLE enquiries ADD COLUMN IF NOT EXISTS course_slug text REFERENCES courses(slug);

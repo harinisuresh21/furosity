@@ -25,7 +25,7 @@ async def lifespan(app):
             await db.execute((ROOT / "schema.sql").read_text(encoding="utf-8-sig"))
             for i, c in enumerate(json.loads((ROOT / "courses.json").read_text(encoding="utf-8-sig"))):
                 await db.execute("""INSERT INTO courses VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
-                    ON CONFLICT (slug) DO NOTHING""", c["slug"], c["title"], c["topic"], c["level"],
+                    ON CONFLICT (slug) DO UPDATE SET position=EXCLUDED.position, image=EXCLUDED.image""", c["slug"], c["title"], c["topic"], c["level"],
                     c["summary"], c["project"], c["image"], json.dumps(c["outcomes"]), json.dumps(c["modules"]), i)
         yield
     finally:
@@ -153,3 +153,27 @@ async def dashboard(req:Request,user=Depends(account)):
         result["overview"]=[dict(x) for x in await db.fetch("""SELECT title,count(i.account_id) AS interested
             FROM courses c LEFT JOIN course_interest i ON c.slug=i.course_slug GROUP BY c.slug ORDER BY c.position""")]
     return result
+
+class Enquiry(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    email: str = Field(min_length=3, max_length=254)
+    phone: str = Field(min_length=7, max_length=32)
+    course_slug: str = Field(min_length=1, max_length=120)
+    message: str = Field(default="", max_length=2500)
+
+
+@app.post("/api/enquiries", status_code=201)
+async def submit_enquiry(body: Enquiry, req: Request):
+    name, email, phone = body.name.strip(), body.email.strip(), body.phone.strip()
+    if not name or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+        raise HTTPException(422, "Enter a name and valid email")
+    if not re.fullmatch(r"\+?[0-9 ()-]+", phone) or not 7 <= sum(c.isdigit() for c in phone) <= 15:
+        raise HTTPException(422, "Enter a valid phone number")
+    result = await req.app.state.db.fetchval(
+        """INSERT INTO enquiries(name,email,topic,message,phone,course_slug)
+           SELECT $1,$2,'Courses',$3,$4,slug FROM courses WHERE slug=$5 RETURNING id""",
+        name, email, body.message.strip(), phone, body.course_slug,
+    )
+    if result is None:
+        raise HTTPException(422, "Choose an available course")
+    return {"ok": True}

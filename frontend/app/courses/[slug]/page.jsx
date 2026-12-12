@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readApi } from "../../lib/api";
+import CourseRequest from "../../ui/CourseRequest";
 import Interest from "../../ui/Interest";
 export const dynamic = "force-dynamic";
 export default async function Course({ params }) {
@@ -29,13 +30,14 @@ export default async function Course({ params }) {
           </ul>
           <h2>Course syllabus</h2>
           <div className="syllabus">
-            {c.modules.map(([t, d]) => (
+            {c.modules.slice(0, 4).map(([t, d]) => (
               <details key={t}>
                 <summary>{t}</summary>
                 <p>{d}</p>
               </details>
             ))}
           </div>
+          <CourseRequest course={{ slug: c.slug, title: c.title }} />
         </div>
         <aside className="project">
           <img

@@ -1,0 +1,19 @@
+.flight {
+  position: fixed;
+  inset: auto 0 max(0px, env(safe-area-inset-bottom));
+  width: 100%;
+  height: 96px;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #fff9);
+}
+.trail {
+  fill: none;
+  stroke: #95572e;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 4 5;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .flight { display: none; }
+}

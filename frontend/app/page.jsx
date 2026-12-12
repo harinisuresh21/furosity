@@ -2,6 +2,9 @@ import Link from "next/link";
 import Icon from "./ui/Icon";
 import Film from "./ui/Film";
 import HomeContent from "./ui/HomeContent";
+import Enquiry from "./ui/Enquiry";
+import PaperPlane from "./ui/PaperPlane";
+
 export default function Home() {
   return (
     <>
@@ -45,6 +48,8 @@ export default function Home() {
       </div>
     </section>
     <HomeContent />
+    <Enquiry />
+    <PaperPlane />
     </>
   );
 }

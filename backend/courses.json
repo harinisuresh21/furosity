@@ -6,7 +6,7 @@
     "level": "Beginner",
     "summary": "Write a script to automate a daily task.",
     "project": "Create a file organizer that sorts a folder by file type.",
-    "image": "python",
+    "image": "courses/python-programming",
     "outcomes": [
       "Work with variables, lists and dictionaries",
       "Use loops and functions to solve problems",
@@ -32,13 +32,112 @@
     ]
   },
   {
+    "title": "Full Stack Development",
+    "slug": "full-stack-development",
+    "topic": "Web development",
+    "level": "Intermediate",
+    "image": "courses/full-stack-development",
+    "summary": "Build a web app from interface to database.",
+    "project": "Create a campus events app with a searchable calendar and event registration.",
+    "outcomes": [
+      "Design a responsive event page",
+      "Connect forms to API endpoints",
+      "Store registrations in PostgreSQL",
+      "Test the full registration journey"
+    ],
+    "modules": [
+      [
+        "Design a responsive event page",
+        "Practice this skill using the course project scenario."
+      ],
+      [
+        "Connect forms to API endpoints",
+        "Apply this technique and record your design decisions."
+      ],
+      [
+        "Store registrations in PostgreSQL",
+        "Test your implementation using representative inputs."
+      ],
+      [
+        "Test the full registration journey",
+        "Document your results and present the completed project."
+      ]
+    ]
+  },
+  {
+    "title": "CCNA & Networking",
+    "slug": "ccna-networking",
+    "topic": "Networking",
+    "level": "Beginner",
+    "image": "courses/ccna-networking",
+    "summary": "Plan and configure a small campus network.",
+    "project": "Design a lab network with separate student and staff segments and verify connectivity.",
+    "outcomes": [
+      "Map devices and network layers",
+      "Plan IP addresses and subnets",
+      "Configure switching and routing in a simulator",
+      "Document connectivity tests"
+    ],
+    "modules": [
+      [
+        "Map devices and network layers",
+        "Practice this skill using the course project scenario."
+      ],
+      [
+        "Plan IP addresses and subnets",
+        "Apply this technique and record your design decisions."
+      ],
+      [
+        "Configure switching and routing in a simulator",
+        "Test your implementation using representative inputs."
+      ],
+      [
+        "Document connectivity tests",
+        "Document your results and present the completed project."
+      ]
+    ]
+  },
+  {
+    "title": "Prompt Engineering",
+    "slug": "prompt-engineering",
+    "topic": "Artificial intelligence",
+    "level": "Beginner",
+    "image": "courses/prompt-engineering",
+    "summary": "Write prompts that produce consistent, useful answers.",
+    "project": "Design and evaluate a prompt set that turns class notes into revision questions.",
+    "outcomes": [
+      "Define the task and output format",
+      "Use examples to guide responses",
+      "Build a repeatable evaluation set",
+      "Compare prompt revisions"
+    ],
+    "modules": [
+      [
+        "Define the task and output format",
+        "Practice this skill using the course project scenario."
+      ],
+      [
+        "Use examples to guide responses",
+        "Apply this technique and record your design decisions."
+      ],
+      [
+        "Build a repeatable evaluation set",
+        "Test your implementation using representative inputs."
+      ],
+      [
+        "Compare prompt revisions",
+        "Document your results and present the completed project."
+      ]
+    ]
+  },
+  {
     "slug": "generative-ai",
     "title": "Generative AI",
     "topic": "Artificial intelligence",
     "level": "Intermediate",
     "summary": "Build and evaluate an AI assistant.",
     "project": "Create a study assistant and evaluate its answers against a small set of course notes.",
-    "image": "genai",
+    "image": "courses/generative-ai",
     "outcomes": [
       "Write and refine prompts",
       "Ground responses in source material",
@@ -64,13 +163,178 @@
     ]
   },
   {
+    "title": "AI in Depth (Build Your Own AI)",
+    "slug": "ai-in-depth-build-your-own-ai",
+    "topic": "Artificial intelligence",
+    "level": "Advanced",
+    "image": "courses/ai-in-depth-build-your-own-ai",
+    "summary": "Train and evaluate a small model of your own.",
+    "project": "Build a text classifier for study topics, evaluate it on held-out examples and serve predictions.",
+    "outcomes": [
+      "Prepare and split a labeled dataset",
+      "Train a baseline model",
+      "Evaluate errors and refine training",
+      "Serve predictions through an API"
+    ],
+    "modules": [
+      [
+        "Prepare and split a labeled dataset",
+        "Practice this skill using the course project scenario."
+      ],
+      [
+        "Train a baseline model",
+        "Apply this technique and record your design decisions."
+      ],
+      [
+        "Evaluate errors and refine training",
+        "Test your implementation using representative inputs."
+      ],
+      [
+        "Serve predictions through an API",
+        "Document your results and present the completed project."
+      ]
+    ]
+  },
+  {
+    "title": "AI Automations",
+    "slug": "ai-automations",
+    "topic": "Automation",
+    "level": "Intermediate",
+    "image": "courses/ai-automations",
+    "summary": "Connect AI to repetitive everyday tasks.",
+    "project": "Turn incoming form responses into categorized summaries with a human approval step.",
+    "outcomes": [
+      "Choose a trigger and define inputs",
+      "Extract structured data with a model",
+      "Validate results and handle retries",
+      "Review outputs before delivery"
+    ],
+    "modules": [
+      [
+        "Choose a trigger and define inputs",
+        "Practice this skill using the course project scenario."
+      ],
+      [
+        "Extract structured data with a model",
+        "Apply this technique and record your design decisions."
+      ],
+      [
+        "Validate results and handle retries",
+        "Test your implementation using representative inputs."
+      ],
+      [
+        "Review outputs before delivery",
+        "Document your results and present the completed project."
+      ]
+    ]
+  },
+  {
+    "title": "AI Workflows",
+    "slug": "ai-workflows",
+    "topic": "Automation",
+    "level": "Intermediate",
+    "image": "courses/ai-workflows",
+    "summary": "Design a multi-step AI process with review checkpoints.",
+    "project": "Build a research brief workflow that collects notes, drafts a summary and routes it for review.",
+    "outcomes": [
+      "Map stages and handoffs",
+      "Track state between steps",
+      "Add evaluation and review gates",
+      "Trace runs and recover from failed steps"
+    ],
+    "modules": [
+      [
+        "Map stages and handoffs",
+        "Practice this skill using the course project scenario."
+      ],
+      [
+        "Track state between steps",
+        "Apply this technique and record your design decisions."
+      ],
+      [
+        "Add evaluation and review gates",
+        "Test your implementation using representative inputs."
+      ],
+      [
+        "Trace runs and recover from failed steps",
+        "Document your results and present the completed project."
+      ]
+    ]
+  },
+  {
+    "title": "Cybersecurity",
+    "slug": "cybersecurity",
+    "topic": "Security",
+    "level": "Beginner",
+    "image": "courses/cybersecurity",
+    "summary": "Learn how to protect accounts, devices and data.",
+    "project": "Create a security improvement plan for a fictional college computer lab.",
+    "outcomes": [
+      "Inventory devices and sensitive data",
+      "Review access and authentication",
+      "Interpret routine security logs",
+      "Prepare an incident response checklist"
+    ],
+    "modules": [
+      [
+        "Inventory devices and sensitive data",
+        "Practice this skill using the course project scenario."
+      ],
+      [
+        "Review access and authentication",
+        "Apply this technique and record your design decisions."
+      ],
+      [
+        "Interpret routine security logs",
+        "Test your implementation using representative inputs."
+      ],
+      [
+        "Prepare an incident response checklist",
+        "Document your results and present the completed project."
+      ]
+    ]
+  },
+  {
+    "title": "Cyber with AI",
+    "slug": "cyber-with-ai",
+    "topic": "Security",
+    "level": "Intermediate",
+    "image": "courses/cyber-with-ai",
+    "summary": "Use AI to support defensive security analysis.",
+    "project": "Build a review assistant that groups synthetic security alerts and drafts evidence-linked summaries.",
+    "outcomes": [
+      "Prepare privacy-safe alert data",
+      "Classify and group related alerts",
+      "Check model conclusions against evidence",
+      "Route uncertain cases to a human analyst"
+    ],
+    "modules": [
+      [
+        "Prepare privacy-safe alert data",
+        "Practice this skill using the course project scenario."
+      ],
+      [
+        "Classify and group related alerts",
+        "Apply this technique and record your design decisions."
+      ],
+      [
+        "Check model conclusions against evidence",
+        "Test your implementation using representative inputs."
+      ],
+      [
+        "Route uncertain cases to a human analyst",
+        "Document your results and present the completed project."
+      ]
+    ]
+  },
+  {
     "slug": "cloud-computing",
     "title": "Cloud Computing",
     "topic": "Cloud",
     "level": "Beginner",
     "summary": "Deploy a web app to the cloud.",
     "project": "Deploy a small web application and monitor its availability.",
-    "image": "cloud",
+    "image": "courses/cloud-computing",
     "outcomes": [
       "Understand compute, storage and networking",
       "Configure an application environment",
