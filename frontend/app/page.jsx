@@ -3,7 +3,8 @@ import Icon from "./ui/Icon";
 import Film from "./ui/Film";
 import HomeContent from "./ui/HomeContent";
 import Enquiry from "./ui/Enquiry";
-import PaperPlane from "./ui/PaperPlane";
+import CourseFaq from "./ui/CourseFaq";
+import StudentFeedback from "./ui/StudentFeedback";
 
 export default function Home() {
   return (
@@ -49,7 +50,8 @@ export default function Home() {
     </section>
     <HomeContent />
     <Enquiry />
-    <PaperPlane />
+    <StudentFeedback />
+    <CourseFaq />
     </>
   );
 }

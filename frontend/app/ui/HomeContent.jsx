@@ -1,3 +1,4 @@
+import StudentMap from "./StudentMap";
 import about from "./About.module.css";
 import Link from "next/link";
 import styles from "./HomeContent.module.css";
@@ -90,26 +91,7 @@ export default function HomeContent() {
         </div>
       </section>
 
-      <section id="experts" className={styles.experts} aria-labelledby="experts-heading">
-        <div className={styles.expertIntro}>
-          <h2 id="experts-heading">Meet the course mentors</h2>
-          <p>Sample mentor profiles from the Furosity course catalog.</p>
-        </div>
-        <div className={styles.expertGrid}>
-          {[
-            ["ananya", "Ananya Rao", "Python & Automation Mentor", "Practice turning a repetitive task into a Python script, then test it with real files.", "python-programming"],
-            ["arjun", "Arjun Menon", "Generative AI Mentor", "Design prompts for a study assistant and check its answers against your source material.", "generative-ai"],
-            ["meera", "Meera Shah", "Cloud Engineering Mentor", "Take a web app through deployment and use its logs to diagnose a failed release.", "cloud-computing"],
-          ].map(([photo, name, role, focus, slug]) => (
-            <article className={styles.expertCard} key={photo}>
-              <img src={`/media/${photo}.webp`} width="480" height="480" loading="lazy" alt="" />
-              <div><h3>{name}</h3><strong>{role}</strong><p>{focus}</p>
-                <Link className={styles.textLink} href={`/courses/${slug}`} aria-label={`Explore the course for ${role}`}>Explore course <span aria-hidden="true">→</span></Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <StudentMap />
       <section className={styles.internships} aria-labelledby="internship-heading">
         <div>
           <h2 id="internship-heading">Mentored internships</h2>

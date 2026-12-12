@@ -6,7 +6,6 @@ const links = [
   ["Services", "/"],
   ["Courses", "/courses"],
   ["Learning", "/learning"],
-  ["Dashboard", "/dashboard"],
   ["About", "/about"],
 ];
 export default function Header() {
@@ -45,11 +44,11 @@ export default function Header() {
         })}
       </nav>
       <div className="account-links">
-        <Link className="login" href="/login">
-          Login
+        <Link className="login" href="/enquiry/demo">
+          Book a demo
         </Link>
-        <Link className="button compact" href="/register">
-          Get Started
+        <Link className="button compact" href="/enquiry/enroll">
+          Enroll now
         </Link>
       </div>
     </header>

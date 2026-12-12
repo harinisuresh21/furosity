@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Enquiry.module.css";
 
-export default function Enquiry({ course } = {}) {
+export default function Enquiry({ course, intent = "Courses", initialSlug = "", popup = false } = {}) {
   const [courses, setCourses] = useState(course ? [course] : []);
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -39,24 +39,24 @@ export default function Enquiry({ course } = {}) {
         return;
       }
       form.reset();
-      setStatus("Your course enquiry has been received.");
+      setStatus("Thank you. The Furosity team will contact you about your request.");
     } catch {
       setStatus("Couldn’t send your enquiry. Please try again.");
     }
   }
 
   return (
-    <section id="enquiry" className={course ? styles.compact : styles.section} aria-labelledby="enquiry-heading">
-      {course ? <header className={styles.requestHead}>
-        <p>Course enquiry</p>
-        <h2 id="enquiry-heading">{course.title}</h2>
-        <span>Leave your details to request the full syllabus.</span>
+    <section id={popup ? "first-demo" : "enquiry"} className={course || popup ? styles.compact : styles.section} aria-labelledby={popup ? "first-demo-heading" : "enquiry-heading"}>
+      {course || popup ? <header className={styles.requestHead}>
+        <p>{popup ? "Furosity Edutech" : "Course enquiry"}</p>
+        <h2 id={popup ? "first-demo-heading" : "enquiry-heading"}>{popup ? "Book a demo class" : course.title}</h2>
+        <span>{popup ? "Choose a course and our team will contact you to arrange your demo." : "Leave your details to request the full syllabus."}</span>
       </header> : <header className={styles.intro}>
-        <h2 id="enquiry-heading">Course <em>enquiry</em></h2>
+        <h2 id="enquiry-heading">{intent === "Demo" ? <>Book a <em>demo</em></> : intent === "Enrollment" ? <>Enroll <em>now</em></> : <>Course <em>enquiry</em></>}</h2>
         <svg viewBox="0 0 240 28" className={styles.underline} aria-hidden="true">
           <path pathLength="1" d="M4 19Q94 2 231 9Q125 10 57 23" />
         </svg>
-        <p>Which course caught your eye? Leave your details and tell us what you’d like to know.</p>
+        <p>{intent === "Demo" ? "Choose a course and leave your details. Our team will contact you to arrange your demo." : intent === "Enrollment" ? "Tell us which course you want to join. Our team will contact you about enrollment and provide portal access once you’re enrolled." : "Which course caught your eye? Leave your details and tell us what you’d like to know."}</p>
         <svg className={styles.sketchbooks} viewBox="0 0 438 199" fill="none" stroke="#283951" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
           <g transform="rotate(-11 113 108)">
             <rect x="20" y="74" width="159" height="99" rx="5" fill="#a9c1bd" />
@@ -100,16 +100,17 @@ export default function Enquiry({ course } = {}) {
         </svg>
       </header>}
       <form className={styles.form} onSubmit={submit} onChange={() => { if (status !== "sending") setStatus(""); }}>
+        <input type="hidden" name="intent" value={intent} />
         <label>Name<input name="name" autoComplete="name" maxLength={80} required /></label>
         <label>Phone number<input type="tel" name="phone" autoComplete="tel" maxLength={32} required /></label>
         <label className={styles.full}>Email address<input type="email" name="email" autoComplete="email" maxLength={254} required /></label>
-        {course ? <input type="hidden" name="course_slug" value={course.slug} /> : <label className={styles.full}>Select course<select name="course_slug" defaultValue={course?.slug || ""} required>
+        {course ? <input type="hidden" name="course_slug" value={course.slug} /> : <label className={styles.full}>Select course<select name="course_slug" key={courses.length} defaultValue={course?.slug || (courses.some(c => c.slug === initialSlug) ? initialSlug : "")} required>
           <option value="" disabled>{courses.length ? "Choose a course" : loadError ? "Courses unavailable" : "Loading courses…"}</option>
           {courses.map(c => <option key={c.slug} value={c.slug}>{c.title}</option>)}
         </select></label>}
         {loadError && <button type="button" onClick={() => { setLoadError(false); setAttempt(attempt + 1); }}>Reload courses</button>}
         <label className={styles.full}>Additional message (optional)<textarea name="message" rows={3} maxLength={2500} /></label>
-        <button className={styles.submit} disabled={!courses.length || status === "sending"}>{status === "sending" ? "Submitting…" : "Submit enquiry"} <span aria-hidden="true">↗</span></button>
+        <button className={styles.submit} disabled={!courses.length || status === "sending"}>{status === "sending" ? "Submitting…" : intent === "Demo" ? "Request demo" : intent === "Enrollment" ? "Send enrollment enquiry" : "Submit enquiry"} <span aria-hidden="true">↗</span></button>
         <p className={styles.full} role="status">{status === "sending" ? "" : status}</p>
       </form>
     </section>

@@ -24,8 +24,8 @@ export default function Footer() {
           <nav aria-label="Student resources">
             <h2>Student resources</h2>
             <Link href="/learning">Learning at Furosity</Link>
-            <Link href="/dashboard">Student portal</Link>
-            <Link href="/register">Create an account</Link>
+            <Link href="/enquiry/demo">Book a demo</Link>
+            <Link href="/enquiry/enroll">Enroll now</Link>
           </nav>
         </div>
         <p className={styles.legal}>© {new Date().getFullYear()} Furosity Edutech.</p>

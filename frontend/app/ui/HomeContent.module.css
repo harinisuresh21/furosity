@@ -78,13 +78,14 @@
 .experts {background:#0c1c48; padding:clamp(40px,5vw,80px) max(5.25vw,calc((100% - 1550px)/2)); margin-bottom:clamp(40px,5vw,80px);}
 .expertIntro {text-align:center;margin-bottom:30px;color:white}
 .expertIntro p {color:#dce1ef;margin-top:10px}
-.expertGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);max-width:1180px;margin:auto}
+.expertGrid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.4vw,24px);max-width:1450px;margin:auto}
 .expertCard {background:white;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.expertCard img {width:100%;aspect-ratio:1.42;height:auto;object-fit:cover;object-position:50% 25%}
-.expertCard > div {padding:clamp(18px,2vw,32px);flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.expertCard img {width:100%;aspect-ratio:1;height:auto;object-fit:cover;object-position:50% 25%}
+.expertCard > div {padding:clamp(15px,1.25vw,22px);flex:1;display:flex;flex-direction:column;align-items:flex-start}
 .expertCard strong {display:block;color:#a7400c;margin:6px 0 12px}
 .expertCard p {flex:1;margin-bottom:18px;font-size:1rem}
-@media(max-width:700px){.expertGrid{grid-template-columns:1fr;max-width:440px}.expertIntro{text-align:left}.expertCard img{aspect-ratio:1.5}}
+@media(min-width:701px) and (max-width:1100px){.expertGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.expertGrid{grid-template-columns:1fr;max-width:440px}.expertIntro{text-align:left}.expertCard img{aspect-ratio:1.15}}
 
 .path {overflow:hidden;background:radial-gradient(ellipse at top,#fffdf8,#fcf0df);padding:clamp(40px,5vw,80px) max(5.25vw,calc((100% - 1550px)/2));}
 .path h2{text-align:center}.path h2 em{color:#a9420b}

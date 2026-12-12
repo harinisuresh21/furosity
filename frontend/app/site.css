@@ -684,7 +684,7 @@ details > p {
     margin-left: 0;
   }
   .account-links .login {
-    display: none;
+    display: inline-flex; padding: .72rem 1rem;
   }
   .button.compact {
     font-size: 0.85rem;
@@ -846,3 +846,5 @@ details > p {
   .hero-cta,.film-trigger{font-size:.96rem}
   .hero-cta{padding:0 .9rem}
 }
+
+@media(max-width:560px){ .topbar { flex-wrap:wrap; } .topbar .account-links { width:100%; gap:8px; padding-bottom:8px; } .account-links a { flex:1; justify-content:center; } }

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import styles from "./PaperPlane.module.css";
 
 export default function PaperPlane() {
+  const pathname = usePathname();
   const scene = useRef(null);
   const course = useRef(null);
   const trail = useRef(null);
@@ -17,6 +19,7 @@ export default function PaperPlane() {
 
     function draw() {
       frame = 0;
+      if (!length || !svg.clientWidth) return;
       const range = document.documentElement.scrollHeight - window.innerHeight;
       const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
       const distance = progress * length;
@@ -56,7 +59,7 @@ export default function PaperPlane() {
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <svg ref={scene} className={styles.flight} aria-hidden="true" focusable="false">

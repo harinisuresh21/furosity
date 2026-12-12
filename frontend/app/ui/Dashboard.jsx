@@ -11,7 +11,7 @@ export default function Dashboard() {
     try {
       const r = await fetch("/api/dashboard", { cache: "no-store" });
       if (r.status === 401) {
-        router.replace("/login");
+        router.replace("/portal/access");
         return;
       }
       if (!r.ok) throw Error();
@@ -30,7 +30,7 @@ export default function Dashboard() {
         headers: { "x-furosity-request": "web" },
       });
       if (!r.ok) throw Error();
-      router.replace("/login");
+      router.replace("/portal/access");
       router.refresh();
     } catch {
       setError("Unable to sign out. Please retry.");

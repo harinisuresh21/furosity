@@ -16,7 +16,7 @@ export default function Learning() {
           <Link className="button" href="/courses">
             Explore courses →
           </Link>
-          <Link href="/dashboard">My dashboard →</Link>
+          <Link href="/enquiry/demo">Book a demo →</Link>
         </div>
       </div>
       <img src="/media/python.webp" alt="Python project workspace" />

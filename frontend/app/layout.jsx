@@ -1,4 +1,6 @@
 import "./site.css";
+import FirstVisitDemo from "./ui/FirstVisitDemo";
+import PaperPlane from "./ui/PaperPlane";
 import Header from "./ui/Header";
 import Footer from "./ui/Footer";
 export const metadata = {
@@ -19,6 +21,8 @@ export default function Layout({ children }) {
         <Header />
         <main id="content">{children}</main>
         <Footer />
+        <PaperPlane />
+        <FirstVisitDemo />
       </body>
     </html>
   );

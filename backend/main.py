@@ -92,21 +92,6 @@ async def protect_writes(req, call_next):
     res.headers["Cache-Control"]="no-store"
     return res
 
-@app.post("/api/register",status_code=201)
-async def register(body: Registration, req: Request, res: Response):
-    email=body.email.strip().lower()
-    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",email) or not body.name.strip():
-        raise HTTPException(422,"Enter a name and valid email.")
-    salt=secrets.token_hex(16)
-    hashed=await run_in_threadpool(derive,body.password,salt)
-    async with req.app.state.db.acquire() as db, db.transaction():
-        uid=await db.fetchval("""INSERT INTO accounts(name,email,password_hash) VALUES($1,$2,$3)
-              ON CONFLICT DO NOTHING RETURNING id""",body.name.strip(),email,salt+":"+hashed)
-        if not uid:
-            raise HTTPException(409,"This email already has an account. Please log in.")
-        await issue(db,uid,res)
-    return {"ok":True}
-
 @app.post("/api/login")
 async def login(body: Credentials, req: Request, res: Response):
     email=body.email.strip().lower()
@@ -155,6 +140,7 @@ async def dashboard(req:Request,user=Depends(account)):
     return result
 
 class Enquiry(BaseModel):
+    intent: str = Field(default="Courses", pattern="^(Courses|Demo|Enrollment)$")
     name: str = Field(min_length=1, max_length=80)
     email: str = Field(min_length=3, max_length=254)
     phone: str = Field(min_length=7, max_length=32)
@@ -171,8 +157,8 @@ async def submit_enquiry(body: Enquiry, req: Request):
         raise HTTPException(422, "Enter a valid phone number")
     result = await req.app.state.db.fetchval(
         """INSERT INTO enquiries(name,email,topic,message,phone,course_slug)
-           SELECT $1,$2,'Courses',$3,$4,slug FROM courses WHERE slug=$5 RETURNING id""",
-        name, email, body.message.strip(), phone, body.course_slug,
+           SELECT $1,$2,$6,$3,$4,slug FROM courses WHERE slug=$5 RETURNING id""",
+        name, email, body.message.strip(), phone, body.course_slug, body.intent,
     )
     if result is None:
         raise HTTPException(422, "Choose an available course")

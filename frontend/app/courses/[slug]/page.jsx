@@ -1,8 +1,8 @@
+import styles from "./Course.module.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readApi } from "../../lib/api";
 import CourseRequest from "../../ui/CourseRequest";
-import Interest from "../../ui/Interest";
 export const dynamic = "force-dynamic";
 export default async function Course({ params }) {
   const { slug } = await params;
@@ -13,22 +13,35 @@ export default async function Course({ params }) {
       <p className="breadcrumb">
         <Link href="/courses">Courses</Link>　/　{c.title}
       </p>
-      <div className="detail-grid">
-        <div>
+      <header className={styles.hero}>
+        <div className={styles.intro}>
+          <span className={styles.level}>{c.level}</span>
           <h1>{c.title}</h1>
           <p className="lead">
             {slug === "python-programming"
               ? "Learn Python by building a script that organizes your files."
               : c.summary}
           </p>
-          <span className="level">{c.level}</span>
+          <a className={styles.jump} href="#course-syllabus">View syllabus <span aria-hidden="true">↓</span></a>
+        </div>
+        <div className={styles.figure}><img className={styles.art} src={"/media/" + c.image + ".webp"} alt={c.title + " project illustration"} /></div>
+      </header>
+      <div className={styles.body}>
+        <section>
           <h2>What you’ll learn</h2>
           <ul className="outcomes">
             {c.outcomes.map((o) => (
               <li key={o}>{o}</li>
             ))}
           </ul>
-          <h2>Course syllabus</h2>
+          <aside className={"project " + styles.project}>
+            <h2>Your course project</h2>
+            <p>{c.project}</p>
+            <Link className="button wide" href={"/enquiry/enroll?course=" + encodeURIComponent(slug)}>Enroll now →</Link>
+          </aside>
+        </section>
+        <section>
+          <h2 id="course-syllabus">Course syllabus</h2>
           <div className="syllabus">
             {c.modules.slice(0, 4).map(([t, d]) => (
               <details key={t}>
@@ -38,16 +51,7 @@ export default async function Course({ params }) {
             ))}
           </div>
           <CourseRequest course={{ slug: c.slug, title: c.title }} />
-        </div>
-        <aside className="project">
-          <img
-            src={"/media/" + c.image + ".webp"}
-            alt={c.title + " project illustration"}
-          />
-          <h2>Your course project</h2>
-          <p>{c.project}</p>
-          <Interest slug={slug} />
-        </aside>
+        </section>
       </div>
     </div>
   );
